@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="工具/页面.css">
+  <script defer src="规则/规则数据.js"></script>
+  <script defer src="工具/网页检查.js"></script>
+  <script defer src="工具/对照页面.js"></script>
+  <title>中文去 AI 味改稿工作台</title>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="brand"><span class="brand-symbol" aria-hidden="true"></span> 中文改稿</div>
+      <div class="local"><span aria-hidden="true"></span> 离线 · <span id="rule-total">载入规则中</span></div>
+    </header>
+
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">中文去 AI 味<br class="small-break">改稿工作台</h1>
+        <p>把原稿和改后稿放在一起，找出空话、套话和机械句式。</p>
+      </div>
+      <div class="actions">
+        <button id="demo" type="button" disabled>载入样稿</button>
+        <button id="export" class="primary" type="button" disabled>下载对照报告 <span aria-hidden="true">↓</span></button>
+      </div>
+    </section>
+    <noscript><p class="notice">请启用 JavaScript 后重新打开此页。</p></noscript>
+    <p id="failure" class="notice" hidden></p>
+
+    <section class="summary" aria-label="分数对照">
+      <div class="metric"><div class="metric-label">改前分数</div><output id="before-score">—</output><span class="unit"> / 100</span></div>
+      <div class="metric"><div class="metric-label">改后分数</div><output id="after-score">—</output><span class="unit"> / 100</span></div>
+      <div class="metric change"><div class="metric-label">分数变化</div><output id="delta">—</output><span class="unit"> 分</span></div>
+      <div class="review-setting">
+        <label for="threshold">复查阈值</label>
+        <input type="number" min="0" max="100" step="1" value="30" id="threshold" aria-describedby="score-note">
+        <span>分</span>
+      </div>
+    </section>
+
+    <div class="panes">
+      <section class="pane" aria-labelledby="before-label">
+        <header class="pane-top">
+          <h2 id="before-label"><label for="before-text">改前原稿</label></h2>
+          <span id="before-state" class="state">待输入</span>
+        </header>
+        <div class="editor">
+          <pre id="before-highlight" class="highlights" aria-hidden="true"></pre>
+          <textarea id="before-text" rows="7" placeholder="粘贴或输入原稿…" spellcheck="false"></textarea>
+        </div>
+        <div class="findings">
+          <div class="findings-title"><h3>命中明细</h3><span id="before-count">0 处命中</span></div>
+          <div class="categories" id="before-categories"></div>
+          <div id="before-findings"></div>
+        </div>
+      </section>
+
+      <section class="pane" aria-labelledby="after-label">
+        <header class="pane-top">
+          <h2 id="after-label"><label for="after-text">改后稿</label></h2>
+          <span id="after-state" class="state">待输入</span>
+        </header>
+        <div class="editor">
+          <pre id="after-highlight" class="highlights" aria-hidden="true"></pre>
+          <textarea id="after-text" rows="7" placeholder="粘贴或输入改后稿…" spellcheck="false"></textarea>
+        </div>
+        <div class="findings">
+          <div class="findings-title"><h3>命中明细</h3><span id="after-count">0 处命中</span></div>
+          <div class="categories" id="after-categories"></div>
+          <div id="after-findings"></div>
+        </div>
+      </section>
+    </div>
+
+    <footer id="score-note">
+      <p>AI 味分数衡量词句和结构命中的密度。达到阈值时逐句复查，保留原稿的事实、数据、引用和观点。</p>
+      <a href="规则/中文AI腔清单.md">查看规则和评分说明</a>
+    </footer>
+    <p id="announcement" class="sr-only" role="status"></p>
+  </main>
+</body>
+</html>
